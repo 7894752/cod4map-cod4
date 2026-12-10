@@ -1,0 +1,4 @@
+// CoD4Map's application manifest, reconstructed from its original declarative resource.
+#pragma code_page(1252)
+LANGUAGE 9, 1
+1 24 "cod4map.manifest"

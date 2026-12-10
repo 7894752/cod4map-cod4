@@ -1,0 +1,145 @@
+--- a/deflate.c
++++ b/deflate.c
+@@ -50,6 +50,7 @@
+ /* @(#) $Id$ */
+ 
+ #include "deflate.h"
++#include "assertive.h"
+ 
+ const char deflate_copyright[] =
+    " deflate 1.1.4 Copyright 1995-2002 Jean-loup Gailly ";
+@@ -958,31 +959,25 @@
+  *    performed for at least two bytes (required for the zip translate_eol
+  *    option -- not supported here).
+  */
++static short ClampShortNonNegative(short value)
++{
++    unsigned unsignedValue = value;
++    return unsignedValue & ~(unsignedValue >> 16);
++}
++
+ local void fill_window(s)
+     deflate_state *s;
+ {
+-    register unsigned n, m;
++    register unsigned n;
+     register Posf *p;
+     unsigned more;    /* Amount of free space at the end of the window. */
+     uInt wsize = s->w_size;
++    unsigned groups;
+ 
+     do {
+         more = (unsigned)(s->window_size -(ulg)s->lookahead -(ulg)s->strstart);
+ 
+-        /* Deal with !@#$% 64K limit: */
+-        if (more == 0 && s->strstart == 0 && s->lookahead == 0) {
+-            more = wsize;
+-
+-        } else if (more == (unsigned)(-1)) {
+-            /* Very unlikely, but possible on 16 bit machine if strstart == 0
+-             * and lookahead == 1 (input done one byte at time)
+-             */
+-            more--;
+-
+-        /* If the window is almost full and there is insufficient lookahead,
+-         * move the upper half to the lower one to make room in the upper half.
+-         */
+-        } else if (s->strstart >= wsize+MAX_DIST(s)) {
++        if (s->strstart >= wsize+MAX_DIST(s)) {
+ 
+             zmemcpy(s->window, s->window+wsize, (unsigned)wsize);
+             s->match_start -= wsize;
+@@ -995,15 +990,28 @@
+                later. (Using level 0 permanently is not an optimal usage of
+                zlib, so we don't care about this pathological case.)
+              */
+-	    n = s->hash_size;
+-	    p = &s->head[n];
+-	    do {
+-		m = *--p;
+-		*p = (Pos)(m >= wsize ? m-wsize : NIL);
+-	    } while (--n);
++            n = s->hash_size;
++            p = s->head;
++#line 1071 "..\\src\\zlib\\deflate.c"
++            assert(!(s->hash_size % 4));
++            groups = s->hash_size >> 2;
++            for (n = 0; n < groups; ++n) {
++                    Pos positions[4];
++                    positions[0] = ClampShortNonNegative(p[0] - wsize);
++                    positions[1] = ClampShortNonNegative(p[1] - wsize);
++                    positions[2] = ClampShortNonNegative(p[2] - wsize);
++                    positions[3] = ClampShortNonNegative(p[3] - wsize);
++                    p[0] = positions[0];
++                    p[1] = positions[1];
++                    p[2] = positions[2];
++                    p[3] = positions[3];
++                    p += 4;
++            }
+ 
+ 	    n = wsize;
+ #ifndef FASTEST
++            {
++                register unsigned m;
+ 	    p = &s->prev[n];
+ 	    do {
+ 		m = *--p;
+@@ -1012,6 +1020,7 @@
+ 		 * its value will never be used.
+ 		 */
+ 	    } while (--n);
++            }
+ #endif
+             more += wsize;
+         }
+--- a/inftrees.c
++++ b/inftrees.c
+@@ -128,6 +128,8 @@
+   uInt z;                       /* number of entries in current table */
+ 
+ 
++  r.base = 0;
++
+   /* Generate counts for each bit length */
+   p = c;
+ #define C0 *p++ = 0;
+--- a/unzip_layout.h
++++ b/unzip_layout.h
+@@ -25,7 +25,7 @@
+ 
+ #include <stdio.h>
+ #include <stddef.h>
+-#include "../../libs/zlib/zlib.h"
++#include "zlib.h"
+ 
+ typedef struct tm_unz_s {
+ 	unsigned int tm_sec;
+@@ -78,7 +78,7 @@
+ 	unsigned long byte_before_the_zipfile;
+ } file_in_zip_read_info_s;
+ 
+-typedef char unz_read_remaining_offset_check[(offsetof(file_in_zip_read_info_s, rest_read_uncompressed) == 84) ? 1 : -1];
++typedef char unz_read_remaining_offset_check[(offsetof(file_in_zip_read_info_s, rest_read_uncompressed) == 80) ? 1 : -1];
+ 
+ struct unz_s {
+ 	FILE *file;
+--- a/zlib.h
++++ b/zlib.h
+@@ -83,7 +83,6 @@
+ 
+     int     data_type;  /* best guess about the data type: ascii or binary */
+     uLong   adler;      /* adler32 value of the uncompressed data */
+-    uLong   reserved;   /* reserved for future use */
+ } z_stream;
+ 
+ typedef z_stream FAR *z_streamp;
+--- a/zutil.c
++++ b/zutil.c
+@@ -214,7 +214,6 @@
+     unsigned items;
+     unsigned size;
+ {
+-    if (opaque) items += size - size; /* make compiler happy */
+     return (voidpf)Z_MallocInternal(items * size);
+ }
+ 

@@ -1,0 +1,197 @@
+--- a/unzip.c
++++ b/unzip.c
+@@ -21,6 +21,7 @@
+ */
+ 
+ #include "unzip_layout.h"
++#include "qcommon/com_fileaccess.h"
+ #include <stdlib.h>
+ 
+ /* little-endian host */
+@@ -99,7 +100,7 @@
+ {
+ 	short	v;
+ 
+-	fread( &v, sizeof(v), 1, fin );
++	fread( &v, 1, sizeof(v), fin );
+ 
+ 	*pX = LittleShort( v);
+ 	return UNZ_OK;
+@@ -133,7 +134,7 @@
+ {
+ 	int		v;
+ 
+-	fread( &v, sizeof(v), 1, fin );
++	fread( &v, 1, sizeof(v), fin );
+ 
+ 	*pX = LittleLong( v);
+ 	return UNZ_OK;
+@@ -220,11 +221,9 @@
+ 	uLong uMaxBack=0xffff; /* maximum size of global comment */
+ 	uLong uPosFound=0;
+ 	
+-	if (fseek(fin,0,SEEK_END) != 0)
++	uSizeFile = FileWrapper_GetFileSize( fin );
++	if (uSizeFile < 0)
+ 		return 0;
+-
+-
+-	uSizeFile = ftell( fin );
+ 	
+ 	if (uMaxBack>uSizeFile)
+ 		uMaxBack = uSizeFile;
+@@ -246,10 +245,10 @@
+ 		
+ 		uReadSize = ((BUFREADCOMMENT+4) < (uSizeFile-uReadPos)) ? 
+                      (BUFREADCOMMENT+4) : (uSizeFile-uReadPos);
+-		if (fseek(fin,uReadPos,SEEK_SET)!=0)
++		if (FileWrapper_Seek(fin,uReadPos,FS_SEEK_SET)!=0)
+ 			break;
+ 
+-		if (fread(buf,(uInt)uReadSize,1,fin)!=1)
++		if (fread(buf,1,(uInt)uReadSize,fin)!=uReadSize)
+ 			break;
+ 
+                 for (i=(int)uReadSize-3; (i--)>0;)
+@@ -309,6 +308,9 @@
+ 
+ 	int err=UNZ_OK;
+ 
++    if (unz_copyright[0]!=' ')
++        return NULL;
++
+     fin=fopen(path,"rb");
+ 	if (fin==NULL)
+ 		return NULL;
+@@ -317,7 +319,7 @@
+ 	if (central_pos==0)
+ 		err=UNZ_ERRNO;
+ 
+-	if (fseek(fin,central_pos,SEEK_SET)!=0)
++	if (FileWrapper_Seek(fin,central_pos,FS_SEEK_SET)!=0)
+ 		err=UNZ_ERRNO;
+ 
+ 	/* the signature, already checked */
+@@ -461,7 +463,7 @@
+ 	if (file==NULL)
+ 		return UNZ_PARAMERROR;
+ 	s=(unz_s*)file;
+-	if (fseek(s->file,s->pos_in_central_dir+s->byte_before_the_zipfile,SEEK_SET)!=0)
++	if (FileWrapper_Seek(s->file,s->pos_in_central_dir+s->byte_before_the_zipfile,FS_SEEK_SET)!=0)
+ 		err=UNZ_ERRNO;
+ 
+ 
+@@ -532,7 +534,7 @@
+ 			uSizeRead = fileNameBufferSize;
+ 
+ 		if ((file_info.size_filename>0) && (fileNameBufferSize>0))
+-			if (fread(szFileName,(uInt)uSizeRead,1,s->file)!=1)
++			if (fread(szFileName,1,(uInt)uSizeRead,s->file)!=uSizeRead)
+ 				err=UNZ_ERRNO;
+ 		lSeek -= uSizeRead;
+ 	}
+@@ -547,13 +549,13 @@
+ 			uSizeRead = extraFieldBufferSize;
+ 
+ 		if (lSeek!=0) {
+-			if (fseek(s->file,lSeek,SEEK_CUR)==0)
++			if (FileWrapper_Seek(s->file,lSeek,FS_SEEK_CUR)==0)
+ 				lSeek=0;
+ 			else
+ 				err=UNZ_ERRNO;
+ 		}
+ 		if ((file_info.size_file_extra>0) && (extraFieldBufferSize>0)) {
+-			if (fread(extraField,(uInt)uSizeRead,1,s->file)!=1)
++			if (fread(extraField,1,(uInt)uSizeRead,s->file)!=uSizeRead)
+ 				err=UNZ_ERRNO;
+ 		}
+ 		lSeek += file_info.size_file_extra - uSizeRead;
+@@ -574,13 +576,13 @@
+ 			uSizeRead = commentBufferSize;
+ 
+ 		if (lSeek!=0) {
+-			if (fseek(s->file,lSeek,SEEK_CUR)==0)
++			if (FileWrapper_Seek(s->file,lSeek,FS_SEEK_CUR)==0)
+ 				lSeek=0;
+ 			else
+ 				err=UNZ_ERRNO;
+ 		}
+ 		if ((file_info.size_file_comment>0) && (commentBufferSize>0)) {
+-			if (fread(szComment,(uInt)uSizeRead,1,s->file)!=1)
++			if (fread(szComment,1,(uInt)uSizeRead,s->file)!=uSizeRead)
+ 				err=UNZ_ERRNO;
+ 		}
+ 		lSeek+=file_info.size_file_comment - uSizeRead;
+@@ -759,8 +761,8 @@
+ 	*poffset_local_extrafield = 0;
+ 	*psize_local_extrafield = 0;
+ 
+-	if (fseek(s->file,s->cur_file_info_internal.offset_curfile +
+-								s->byte_before_the_zipfile,SEEK_SET)!=0)
++	if (FileWrapper_Seek(s->file,s->cur_file_info_internal.offset_curfile +
++								s->byte_before_the_zipfile,FS_SEEK_SET)!=0)
+ 		return UNZ_ERRNO;
+ 
+ 
+@@ -958,12 +960,12 @@
+ 			if (uReadThis == 0)
+ 				return UNZ_EOF;
+ 
+-				if (fseek(pfile_in_zip_read_info->file,
++				if (FileWrapper_Seek(pfile_in_zip_read_info->file,
+ 						  pfile_in_zip_read_info->pos_in_zipfile + 
+-							 pfile_in_zip_read_info->byte_before_the_zipfile,SEEK_SET)!=0)
++							 pfile_in_zip_read_info->byte_before_the_zipfile,FS_SEEK_SET)!=0)
+ 					return UNZ_ERRNO;
+-			if (fread(pfile_in_zip_read_info->read_buffer,uReadThis,1,
+-                         pfile_in_zip_read_info->file)!=1)
++			if (fread(pfile_in_zip_read_info->read_buffer,1,uReadThis,
++                         pfile_in_zip_read_info->file)!=uReadThis)
+ 				return UNZ_ERRNO;
+ 			pfile_in_zip_read_info->pos_in_zipfile += uReadThis;
+ 
+@@ -998,10 +1000,12 @@
+ 		else
+ 		{
+ 			uLong uTotalOutBefore,uTotalOutAfter;
++			const Byte *bufBefore;
+ 			uLong uOutThis;
+ 			int flush=Z_SYNC_FLUSH;
+ 
+ 			uTotalOutBefore = pfile_in_zip_read_info->stream.total_out;
++			bufBefore = pfile_in_zip_read_info->stream.next_out;
+ 
+ 			/*
+ 			if ((pfile_in_zip_read_info->rest_read_uncompressed ==
+@@ -1107,12 +1111,12 @@
+ 	if (read_now==0)
+ 		return 0;
+ 	
+-	if (fseek(pfile_in_zip_read_info->file,
++	if (FileWrapper_Seek(pfile_in_zip_read_info->file,
+               pfile_in_zip_read_info->offset_local_extrafield + 
+-			  pfile_in_zip_read_info->pos_local_extrafield,SEEK_SET)!=0)
++			  pfile_in_zip_read_info->pos_local_extrafield,FS_SEEK_SET)!=0)
+ 		return UNZ_ERRNO;
+ 
+-	if (fread(buf,(uInt)size_to_read,1,pfile_in_zip_read_info->file)!=1)
++	if (fread(buf,1,(uInt)size_to_read,pfile_in_zip_read_info->file)!=size_to_read)
+ 		return UNZ_ERRNO;
+ 
+ 	return (int)read_now;
+@@ -1163,13 +1167,13 @@
+ 	if (uReadThis>s->gi.size_comment)
+ 		uReadThis = s->gi.size_comment;
+ 
+-	if (fseek(s->file,s->central_pos+22,SEEK_SET)!=0)
++	if (FileWrapper_Seek(s->file,s->central_pos+22,FS_SEEK_SET)!=0)
+ 		return UNZ_ERRNO;
+ 
+ 	if (uReadThis>0)
+     {
+       *szComment='\0';
+-	  if (fread(szComment,(uInt)uReadThis,1,s->file)!=1)
++	  if (fread(szComment,1,(uInt)uReadThis,s->file)!=uReadThis)
+ 		return UNZ_ERRNO;
+     }
+ 

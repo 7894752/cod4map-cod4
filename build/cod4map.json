@@ -1,0 +1,894 @@
+{
+ "name": "cod4map",
+ "original_sha256": "cee66388a6f43a97bbd7dbda2ea39f50a9c0ba2def396ed4927f6546829f1cb4",
+ "original_size": 1257472,
+ "units": [
+  {
+   "source": "src/universal/com_vector4_const.cpp",
+   "cwd": "src/universal",
+   "file": ".\\com_vector4_const.cpp",
+   "obj": "00_com_vector4_const",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/assertive.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\assertive.cpp",
+   "obj": "01_assertive",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/brush.cpp",
+   "cwd": "cod2map",
+   "file": ".\\brush.cpp",
+   "obj": "02_brush",
+   "lang": "/TP",
+   "include": [
+    "{src}",
+    "{src}",
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/brush_edges.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\brush_edges.cpp",
+   "obj": "03_brush_edges",
+   "lang": "/TP",
+   "include": [
+    "{src}/cod2map",
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/brush_sides.cpp",
+   "cwd": "cod2map",
+   "file": ".\\brush_sides.cpp",
+   "obj": "04_brush_sides",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/bsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\bsp.cpp",
+   "obj": "05_bsp",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/bspfile.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\bspfile.cpp",
+   "obj": "06_bspfile",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "libs/cmdlib/cmdlib.cpp",
+   "cwd": "cod2map",
+   "file": "..\\libs\\cmdlib\\cmdlib.cpp",
+   "obj": "07_cmdlib",
+   "lang": "/TP"
+  },
+  {
+   "source": "libs/cmdlib/cmdlib_fs.cpp",
+   "cwd": "cod2map",
+   "file": "..\\libs\\cmdlib\\cmdlib_fs.cpp",
+   "obj": "08_cmdlib_fs"
+  },
+  {
+   "source": "cod2map/collision.cpp",
+   "cwd": "cod2map",
+   "file": ".\\collision.cpp",
+   "obj": "09_collision",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/collvec.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\collvec.cpp",
+   "obj": "10_collvec",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/universal/com_math_anglevectors.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_math_anglevectors.cpp",
+   "obj": "11_com_math_anglevectors",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/universal/com_memory.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_memory.cpp",
+   "obj": "12_com_memory",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/errors.cpp",
+   "cwd": "cod2map",
+   "file": ".\\errors.cpp",
+   "obj": "13_errors",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/facebsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\facebsp.cpp",
+   "obj": "14_facebsp",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/fixedpoint.cpp",
+   "cwd": "cod2map",
+   "file": ".\\fixedpoint.cpp",
+   "obj": "15_fixedpoint",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/leakfile.cpp",
+   "cwd": "cod2map",
+   "file": ".\\leakfile.cpp",
+   "obj": "16_leakfile",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/lightmaps.cpp",
+   "cwd": "cod2map",
+   "file": ".\\lightmaps.cpp",
+   "obj": "17_lightmaps",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map.cpp",
+   "cwd": "cod2map",
+   "file": ".\\map.cpp",
+   "obj": "18_map",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map_reflection_probe.cpp",
+   "cwd": "cod2map",
+   "file": ".\\map_reflection_probe.cpp",
+   "obj": "19_map_reflection_probe",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/map_parse.c",
+   "cwd": "cod2map",
+   "file": ".\\map_parse.c",
+   "obj": "20_map_parse",
+   "lang": "/TP",
+   "alias": true,
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/materials.cpp",
+   "cwd": "cod2map",
+   "file": ".\\materials.cpp",
+   "obj": "21_materials",
+   "lang": "/TP",
+   "alias": true,
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/mesh.c",
+   "cwd": "cod2map",
+   "file": ".\\mesh.c",
+   "obj": "22_mesh",
+   "lang": "/TP"
+  },
+  {
+   "source": "common/mutex.c",
+   "cwd": "cod2map",
+   "file": "..\\common\\mutex.c",
+   "obj": "23_mutex",
+   "lang": "/TC"
+  },
+  {
+   "source": "cod2map/patch.cpp",
+   "cwd": "cod2map",
+   "file": ".\\patch.cpp",
+   "obj": "24_patch",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/poly2d.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\poly2d.cpp",
+   "obj": "25_poly2d",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/polylib.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\polylib.cpp",
+   "obj": "26_polylib",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/portals.cpp",
+   "cwd": "cod2map",
+   "file": ".\\portals.cpp",
+   "obj": "27_portals",
+   "lang": "/TP",
+   "include": [
+    "{src}/cod2map",
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/primarylights.cpp",
+   "cwd": "cod2map",
+   "file": ".\\primarylights.cpp",
+   "obj": "28_primarylights",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "common/primarylights_region.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\primarylights_region.cpp",
+   "obj": "29_primarylights_region",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/prtfile.c",
+   "cwd": "cod2map",
+   "file": "prtfile.c",
+   "obj": "30_prtfile",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/surface.cpp",
+   "cwd": "cod2map",
+   "file": ".\\surface.cpp",
+   "obj": "31_surface",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/surfaceflags.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\surfaceflags.cpp",
+   "obj": "32_surfaceflags"
+  },
+  {
+   "source": "src/universal/tangentspace.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\tangentspace.cpp",
+   "obj": "33_tangentspace",
+   "lang": "/TP"
+  },
+  {
+   "source": "common/targetplatform.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\targetplatform.cpp",
+   "obj": "34_targetplatform",
+   "lang": "/TP"
+  },
+  {
+   "source": "common/texturevecs.cpp",
+   "cwd": "cod2map",
+   "file": "..\\common\\texturevecs.cpp",
+   "obj": "35_texturevecs",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/threads.c",
+   "cwd": "cod2map",
+   "file": "threads.c",
+   "obj": "36_threads",
+   "lang": "/TC"
+  },
+  {
+   "source": "cod2map/tree.c",
+   "cwd": "cod2map",
+   "file": ".\\tree.c",
+   "obj": "37_tree",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/qcommon/mem_track.cpp",
+   "cwd": "src/qcommon",
+   "file": ".\\mem_track.cpp",
+   "obj": "38_mem_track",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris.cpp",
+   "obj": "39_tris",
+   "lang": "/TP",
+   "pch": "create",
+   "alias": true,
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_coalesce.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_coalesce.cpp",
+   "obj": "40_tris_coalesce",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_combinelayers.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_combinelayers.cpp",
+   "obj": "41_tris_combinelayers",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_gridtree.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_gridtree.cpp",
+   "obj": "42_tris_gridtree",
+   "lang": "/TP",
+   "pch": "use",
+   "alias": true,
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_lightmap.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_lightmap.cpp",
+   "obj": "43_tris_lightmap",
+   "lang": "/TP",
+   "pch": "use",
+   "alias": true,
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "r_mem_track.cpp",
+   "cwd": ".",
+   "file": ".\\r_mem_track.cpp",
+   "obj": "44_r_mem_track",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_mergeconcave.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_mergeconcave.cpp",
+   "obj": "45_tris_mergeconcave",
+   "lang": "/TP",
+   "pch": "use",
+   "alias": true,
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_mergeverts.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_mergeverts.cpp",
+   "obj": "46_tris_mergeverts",
+   "lang": "/TP",
+   "pch": "use",
+   "alias": true,
+   "include": [
+    "{src}",
+    "{dxsdk}/Include"
+   ]
+  },
+  {
+   "source": "cod2map/tris_sunshadow.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_sunshadow.cpp",
+   "obj": "47_tris_sunshadow",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_tesselate.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_tesselate.cpp",
+   "obj": "48_tris_tesselate",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/tris_tjunc.cpp",
+   "cwd": "cod2map",
+   "file": ".\\tris_tjunc.cpp",
+   "obj": "49_tris_tjunc",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "cod2map/vis.cpp",
+   "cwd": "cod2map",
+   "file": ".\\vis.cpp",
+   "obj": "50_vis",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/visflow.cpp",
+   "cwd": "cod2map",
+   "file": ".\\visflow.cpp",
+   "obj": "51_visflow",
+   "lang": "/TP"
+  },
+  {
+   "source": "cod2map/writebsp.cpp",
+   "cwd": "cod2map",
+   "file": ".\\writebsp.cpp",
+   "obj": "52_writebsp",
+   "lang": "/TP",
+   "include": [
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/aabbtree.cpp",
+   "cwd": "src/universal",
+   "file": ".\\aabbtree.cpp",
+   "obj": "53_aabbtree",
+   "lang": "/TP",
+   "include": [
+    "{src}/src/universal",
+    "{src}"
+   ]
+  },
+  {
+   "source": "src/universal/com_convexhull.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_convexhull.cpp",
+   "obj": "54_com_convexhull"
+  },
+  {
+   "source": "src/universal/com_files.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_files.cpp",
+   "obj": "55_com_files",
+   "include": [
+    "{src}/third_party/zlib-1.1.4"
+   ]
+  },
+  {
+   "source": "src/universal/com_math.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_math.cpp",
+   "obj": "56_com_math",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/universal/com_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\com_shared.cpp",
+   "obj": "57_com_shared",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/universal/dvar.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\dvar.cpp",
+   "obj": "58_dvar",
+   "lang": "/TP",
+   "alias": true
+  },
+  {
+   "source": "src/universal/q_parse.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\q_parse.cpp",
+   "obj": "59_q_parse",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/universal/q_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\universal\\q_shared.cpp",
+   "obj": "60_q_shared"
+  },
+  {
+   "source": "src/win32/win_shared.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\win32\\win_shared.cpp",
+   "obj": "61_win_shared",
+   "lang": "/TP"
+  },
+  {
+   "source": "src/qcommon/threads.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\qcommon\\threads.cpp",
+   "obj": "62_threads",
+   "lang": "/TP"
+  },
+  {
+   "source": "third_party/zlib-1.1.4/adler32.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\adler32.c",
+   "obj": "63_adler32",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/compress.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\compress.c",
+   "obj": "64_compress",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/deflate.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\deflate.c",
+   "obj": "65_deflate",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infblock.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\infblock.c",
+   "obj": "66_infblock",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infcodes.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\infcodes.c",
+   "obj": "67_infcodes",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inffast.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\inffast.c",
+   "obj": "68_inffast",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inflate.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\inflate.c",
+   "obj": "69_inflate",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/inftrees.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\inftrees.c",
+   "obj": "70_inftrees",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/infutil.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\infutil.c",
+   "obj": "71_infutil",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/trees.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\trees.c",
+   "obj": "72_trees",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/uncompr.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\uncompr.c",
+   "obj": "73_uncompr",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "third_party/minizip-0.15/unzip.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\minizip-0.15\\unzip.c",
+   "obj": "74_unzip",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/minizip-0.15",
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src"
+   ]
+  },
+  {
+   "source": "third_party/zlib-1.1.4/zutil.c",
+   "cwd": "cod2map",
+   "file": "..\\third_party\\zlib-1.1.4\\zutil.c",
+   "obj": "75_zutil",
+   "lang": "/TC",
+   "include": [
+    "{src}/third_party/zlib-1.1.4",
+    "{src}/src/universal"
+   ]
+  },
+  {
+   "source": "src/physics/ode/src/fastdot.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\ode\\src\\fastdot.cpp",
+   "obj": "76_fastdot",
+   "lang": "/TC",
+   "include": [
+    "{src}",
+    "{src}/src/physics/ode/include"
+   ]
+  },
+  {
+   "source": "src/physics/ode/src/fastlsolve.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\ode\\src\\fastlsolve.cpp",
+   "obj": "77_fastlsolve",
+   "lang": "/TP",
+   "include": [
+    "{src}",
+    "{src}/src/physics/ode/include"
+   ]
+  },
+  {
+   "source": "src/physics/ode/src/fastltsolve.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\ode\\src\\fastltsolve.cpp",
+   "obj": "78_fastltsolve",
+   "lang": "/TP",
+   "include": [
+    "{src}",
+    "{src}/src/physics/ode/include"
+   ]
+  },
+  {
+   "source": "src/physics/ode/src/mass.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\ode\\src\\mass.cpp",
+   "obj": "79_mass",
+   "lang": "/TP",
+   "include": [
+    "{src}",
+    "{src}/src/physics/ode/include"
+   ]
+  },
+  {
+   "source": "src/physics/ode/src/matrix.cpp",
+   "cwd": "cod2map",
+   "file": "..\\src\\physics\\ode\\src\\matrix.cpp",
+   "obj": "80_matrix",
+   "lang": "/TP",
+   "include": [
+    "{src}",
+    "{src}/src/physics/ode/include"
+   ]
+  }
+ ],
+ "link": {
+  "flags": [
+   "/NOLOGO",
+   "/SUBSYSTEM:CONSOLE,4.0",
+   "/MACHINE:X86",
+   "/INCREMENTAL:NO",
+   "/DEBUG",
+   "/STACK:4194304,4096",
+   "/HEAP:1048576,4096",
+   "/ALIGN:4096",
+   "/FILEALIGN:4096",
+   "/FIXED",
+   "/BASE:0x400000",
+   "/MANIFEST:NO",
+   "/PDBALTPATH:c:\\trees\\cod3-pc\\cod3-modtools\\public\\bin\\cod4map.pdb"
+  ],
+  "libraries": [
+   "{dxsdk}/Lib/x86/d3dx9.lib",
+   "winmm.lib",
+   "kernel32.lib",
+   "user32.lib",
+   "gdi32.lib"
+  ],
+  "manifest": "src/cod2map/cod4map.manifest"
+ },
+ "stamp": [
+  {
+   "name": "coff_time_date_stamp",
+   "offset": 240,
+   "bytes": "0ac84d47"
+  },
+  {
+   "name": "debug0_time_date_stamp",
+   "offset": 987908,
+   "bytes": "0ac84d47"
+  },
+  {
+   "name": "codeview_guid",
+   "offset": 1204516,
+   "bytes": "af9e0b262bda704799ab5ba1101f7ffd"
+  },
+  {
+   "name": "codeview_age",
+   "offset": 1204532,
+   "bytes": "04000000"
+  }
+ ],
+ "stamp_checksum_offset": 320,
+ "toolchain": {
+  "vc": {
+   "bin/cl.exe": "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c",
+   "bin/c1.dll": "be425bf69704a3717a0265574a357cc64e7daf42ae269c30ba5cda651e244254",
+   "bin/c1xx.dll": "391b9d99bfd3566922623b156e38b7e3f780f2a18fdaa440982ad09961297b0d",
+   "bin/c2.dll": "497d1ffe57f75db8b458167bdea475f3962829e139b355a2672a4ef51c716413",
+   "bin/link.exe": "16beda175e8e83f45187c0cd18eed06d0ec26a401d0bbc3544074c57eeebaff5",
+   "lib/kernel32.lib": "42a96eb7aac53303254d4a5e061e94429d436dab353ff37774314c31dee4e6f2",
+   "lib/LIBCMTD.lib": "d3e11c0fe1ab1c0d75c5cce72078cca1afa55f5f663c92d45357bc46e5bb7fcc",
+   "lib/OLDNAMES.lib": "321bcc7062455d96193333fe291e77e10d5c96616c40dec1784161c6a2bdbe82",
+   "lib/libcpmtd.lib": "f5d71aca093d931092a0e6d069e3d65d68659f3f14203f005ed36f00e942ae92"
+  },
+  "ide": {
+   "mspdb80.dll": "92e4d5684040e87abe599db87d79cf1d75e7ab07726c590996b9c32242bc9d0e",
+   "msobj80.dll": "02747cf37e2c8303d6d7c62bcdd83a458b52b62fa302c11038a6fea44a085edd",
+   "mspdbcore.dll": "75df53ed64493816388aff9cf4bbf8c87aa9cbf461df5038770ef632269c558e"
+  },
+  "sdk": {
+   "Bin/mt.exe": "b7ecda46632b28085f7e40f78c97d86118d6e42607647e6fb746e75759ca37cb",
+   "Lib/winmm.lib": "7964d85ac35ba37829058093927ba0f22c08b5d506c512b552c54bc1a2db6202",
+   "Lib/user32.lib": "ad95124a0182d955a0065f5817ee92746f602d0535a1c359a2789c422b830c2a",
+   "Lib/gdi32.lib": "f4406a901fd94faa227058c6366d62a3f8ef26de0f44abe51e456056552643de",
+   "Lib/uuid.lib": "0203c94d6b50b72bab276b367c33e7ff22956304e148c07a6e6e2570f2a6a615"
+  },
+  "dxsdk": {
+   "Lib/x86/d3dx9.lib": "691c3241492bac2ba3aab5fcfcdeb9fa42a4bbd481c0232d5c70f486991ea7b1"
+  }
+ },
+ "vc_headers": {
+  "algorithm": "d008196caa36616e9ec293f7bb18180f42a0d0a9d3502e23abb82cdc21aaf752",
+  "memory": "7d184cf1d2490d7b4bfc182133ffbf7af1afc2d9eeecc7cb9b956128f144678b",
+  "iterator": "f1d82b5e7493a989ef9404d95f3ded970e09853e077779a93df21d3165bb646f",
+  "xutility": "104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea",
+  "climits": "b90eeb303a53225b36facb9d6533f19292135757aa5abbda8bc19bdd6fb8c64a",
+  "yvals.h": "959a1884035661554ff621f8c11be26f6739cbc145746377a4c0029787ac60b1",
+  "crtdefs.h": "0f51953203447b463edb22fd75519a38d50d008a84c306c419f5c483393eb6cd",
+  "sal.h": "a9068ede2780f8540d38dd2944b976d7c1f148b7c63ac26a60e9ed04a8514294",
+  "vadefs.h": "aae1adc7f057aa349aafd6e78388f3065516cacd3ab1e1adb175d5f269d2b8a2",
+  "use_ansi.h": "672019e959d8cdd9e9bf216e6c74bed0189986c5b8659f2462c7902e1e3f003b",
+  "limits.h": "e09806e752e15f8ed59acc70780558f0be2c96c5f2966f456dff524f3acf3138",
+  "utility": "70b124927b805b6388941da4f41fa3381e8e9e13f8d91931f6c41763360f7965",
+  "iosfwd": "4effcc12db686b11b53a91fe397d0ae659cedeae15a174785392261f54a5cb5e",
+  "cstdio": "423d229becdd75f00e3e1c230c27e5c75c7641555a2986001cde80c86f0e11d6",
+  "stdio.h": "a3059c3245e8269d2151dd66461475e220193ea22edc6301e3d35a51576c1485",
+  "swprintf.inl": "d92946b2263736a620b151ae80a1e7f4963112f72b1e6257b021e7c33d0dbf3f",
+  "cstring": "7b55398612691dcdc60309b62d8c41cb0cbf6f9bf131702b63babb7440ce243a",
+  "string.h": "13c78bda0adac191e15f79dac962f64712fcab022497ca78d54d96d243bedcd0",
+  "cwchar": "caee580f20160a2b60d2afff9888eedfe5684708680037ff3eb0987a4f8686fd",
+  "wchar.h": "03b4130eaaeb52da84ad0d6cef11102b713e3cda383d471fc7d53630ae26d6ef",
+  "wtime.inl": "4be4fa6b7531a938b4ca936fdb8149e2388878251f6b87a568f445e6eccd8762",
+  "xstddef": "965b7cd738ab5786c5247be13c1f5399bf13ef9864e05598bb03476483bc5e91",
+  "cstddef": "787847a968fc7f3d569f22e1528b4bae70f101f6fd53abc23672fc44e8bbf590",
+  "stddef.h": "ba1ed05bc62f0795bf0e78444b8d3605a66693ee8d58eb9c28849c82913c836f",
+  "crtdbg.h": "bf45923ca0e4b02acc6ce1028e7af9c98e8e21464f98e16da1a5670eaf09a9b2",
+  "xmemory": "83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b",
+  "cstdlib": "9a9937be6b6905cd05d403e805f34d8d7e90ba13877cf07c7349a8aeae7a773a",
+  "stdlib.h": "0438b0843b727f06110a6a3af2068629dcefaa5b836ffe97041b16115e4a9c14",
+  "exception": "9a96028515808d3390dfe3ef14eb16fb881dd8ff133090d7bce6892466193ac6",
+  "eh.h": "b9514eda967ed438cba6315e8c656c54829fa4d4037045a5417ba8c612cb35be",
+  "malloc.h": "3eec6ce7b20a0b7e4991e683544a55d979768ba6b2e1ada20d482f337f7281a1",
+  "new": "f780d7ea19c2a9666ae5ad3ad7cc9e42d2fc91b0a182d48dbc4d40489c5f4a61",
+  "ctype.h": "9fc983b73ea910247b5f96bd59073b42df285c894784d6422ba137e287aeb7f5",
+  "float.h": "4e43aab4d3f75faeb32298068eaee3f0af7d9243ba453b6ba792f946b876b3ce",
+  "crtwrn.h": "1db1f302b726b3d9b0f34947688e29d9996dfec1468ff44c3e3797ea8a6ddcf5",
+  "stdarg.h": "df1a7532a769f3d266eaa8e68215066910d2e07d31a6ca19081150d73e4d5fe7",
+  "math.h": "3cdf840fdb5db5a4c98fb849b6247f0f74dbd3071620ab218634d2c9ab58b791"
+ }
+}

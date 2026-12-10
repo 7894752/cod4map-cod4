@@ -1,0 +1,147 @@
+--- a/infblock.c
++++ b/infblock.c
+@@ -9,7 +9,47 @@
+ #include "infcodes.h"
+ #include "infutil.h"
+ 
+-struct inflate_codes_state {int dummy;}; /* for buggy compilers */
++typedef enum {        /* waiting for "i:"=input, "o:"=output, "x:"=nothing */
++      START,    /* x: set up for LEN */
++      LEN,      /* i: get length/literal/eob next */
++      LENEXT,   /* i: getting length extra (have base) */
++      DIST,     /* i: get distance next */
++      DISTEXT,  /* i: getting distance extra */
++      COPY,     /* o: copying bytes in window, waiting for space */
++      LIT,      /* o: got literal, waiting for output space */
++      WASH,     /* o: got eob, possibly still output waiting */
++      END,      /* x: got eob and all data flushed */
++      BADCODE}  /* x: got error */
++inflate_codes_mode;
++
++/* inflate codes private state */
++struct inflate_codes_state {
++
++  /* mode */
++  inflate_codes_mode mode;      /* current inflate_codes mode */
++
++  /* mode dependent information */
++  uInt len;
++  union {
++    struct {
++      inflate_huft *tree;       /* pointer into tree */
++      uInt need;                /* bits needed */
++    } code;             /* if LEN or DIST, where in tree */
++    uInt lit;           /* if LIT, literal */
++    struct {
++      uInt get;                 /* bits to get for extra */
++      uInt dist;                /* distance back to copy from */
++    } copy;             /* if EXT or COPY, where and how much */
++  } sub;                /* submode */
++
++  /* mode independent information */
++  Byte lbits;           /* ltree bits decoded per branch */
++  Byte dbits;           /* dtree bits decoder per branch */
++  inflate_huft *ltree;          /* literal/length/eob tree */
++  inflate_huft *dtree;          /* distance tree */
++
++};
++
+ 
+ /* simplify the use of the inflate_huft type with some defines */
+ #define exop word.what.Exop
+@@ -326,6 +366,7 @@
+           LEAVE
+         }
+         Tracev((stderr, "inflate:       trees ok\n"));
++        ZFREE(z, s->sub.trees.blens);
+         if ((c = inflate_codes_new(bl, bd, tl, td, z)) == Z_NULL)
+         {
+           r = Z_MEM_ERROR;
+@@ -333,7 +374,6 @@
+         }
+         s->sub.decode.codes = c;
+       }
+-      ZFREE(z, s->sub.trees.blens);
+       s->mode = CODES;
+     case CODES:
+       UPDATE
+--- a/inffast.c
++++ b/inffast.c
+@@ -11,6 +11,7 @@
+ #include "inffast.h"
+ 
+ struct inflate_codes_state {int dummy;}; /* for buggy compilers */
++
+ 
+ /* simplify the use of the inflate_huft type with some defines */
+ #define exop word.what.Exop
+--- a/infutil.c
++++ b/infutil.c
+@@ -10,6 +10,7 @@
+ #include "infutil.h"
+ 
+ struct inflate_codes_state {int dummy;}; /* for buggy compilers */
++
+ 
+ /* And'ing with mask[n] masks the lower n bits */
+ uInt inflate_mask[17] = {
+@@ -46,9 +47,12 @@
+   if (s->checkfn != Z_NULL)
+     z->adler = s->check = (*s->checkfn)(s->check, q, n);
+ 
+-  /* copy as far as end of window */
+-  zmemcpy(p, q, n);
+-  p += n;
++  /* copy as far as end of window (no output buffer: just skip) */
++  if (p)
++  {
++    zmemcpy(p, q, n);
++    p += n;
++  }
+   q += n;
+ 
+   /* see if more to copy at beginning of window */
+@@ -73,8 +77,11 @@
+       z->adler = s->check = (*s->checkfn)(s->check, q, n);
+ 
+     /* copy */
+-    zmemcpy(p, q, n);
+-    p += n;
++    if (p)
++    {
++      zmemcpy(p, q, n);
++      p += n;
++    }
+     q += n;
+   }
+ 
+--- a/zutil.c
++++ b/zutil.c
+@@ -6,6 +6,10 @@
+ /* @(#) $Id$ */
+ 
+ #include "zutil.h"
++
++/* CoD adaptation: engine allocation retains zero-initialization and failure policy. */
++extern void *Z_MallocInternal(int size);
++extern void Z_FreeInternal(void *ptr);
+ 
+ struct internal_state      {int dummy;}; /* for buggy compilers */
+ 
+@@ -211,14 +215,14 @@
+     unsigned size;
+ {
+     if (opaque) items += size - size; /* make compiler happy */
+-    return (voidpf)calloc(items, size);
++    return (voidpf)Z_MallocInternal(items * size);
+ }
+ 
+ void  zcfree (opaque, ptr)
+     voidpf opaque;
+     voidpf ptr;
+ {
+-    free(ptr);
++    Z_FreeInternal(ptr);
+     if (opaque) return; /* make compiler happy */
+ }
+ 
