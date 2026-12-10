@@ -34,10 +34,10 @@ linking; the build never patches code or data.
   original text.
 
 - `GetRotatedBounds` (`src/universal/com_math.cpp`) selects the minimum or maximum bound by adding a byte offset (0 or
-  `sizeof( vec3_t )`) to the bounds pointer. The compiled function computes `offset = sign set ? 12 : 0` once per axis element and
-  then addresses `base + offset` and `base + 12 - offset`. Seven natural spellings were compiled and compared (nested loop with a
-  `lo`/`hi` pointer pair, a `side` index into `baseBounds[2]`, flat float indexing with an offset of 0 or 3, and unrolled variants of
-  each); all of them change the instruction bytes. The byte-offset spelling is the only one found that reproduces the original code.
+  `sizeof( vec3_t )`) to the bounds pointer. This is the studio's own form: the debug symbols of a later PC build of the same engine
+  math file (Call of Duty: Black Ops dedicated server, `com_math.obj`) list exactly two locals for this function, `int axisIndex`
+  and `int offset`, with the parameters `baseBounds`, `origin`, `axis` and `rotatedBounds`. Other spellings (a `lo`/`hi` pointer
+  pair, a `side` index, flat float indexing) were compiled for comparison and all change the instruction bytes.
 
 ## Repeating the comparison
 
